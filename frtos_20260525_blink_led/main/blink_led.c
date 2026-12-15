@@ -22,7 +22,7 @@ void blink_task(void *pvParameter)
 
 void app_main(void)
 {
-    int gpio = BLINK_GPIO;
+    static int gpio = BLINK_GPIO;
 
     xTaskCreate(&blink_task, "blink", 2048, &gpio, 5, NULL);
 }
